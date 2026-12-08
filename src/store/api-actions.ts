@@ -47,11 +47,7 @@ export const login = createAsyncThunk<void, LoginData, ThunkOptions>(
 export const logout = createAsyncThunk<void, undefined, ThunkOptions>(
   'user/logout',
   async (_arg, { extra: api, dispatch }) => {
-    try {
-      await api.delete('/login');
-    } catch {
-
-    }
+    await api.delete('/login').catch(() => undefined);
 
     dropToken();
     dispatch(setUser(null));
